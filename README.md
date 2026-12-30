@@ -33,7 +33,6 @@ The projections are illustrative, not investment advice. Actual returns vary. Th
 
 - [MyCoinStarter](https://mycoinstarter.com/) — Official website and investment tools.
 - [GitHub](https://github.com/mycoinstarter/mycoinstarter-dividend-calculator) — Source code and development.
-- [SourceForge](https://sourceforge.net/projects/mycoinstarter/) — MyCoinStarter on SourceForge.
 
 ## License
 
