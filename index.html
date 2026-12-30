@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Free, independent dividend income calculator from MyCoinStarter. Estimate net dividends, compare reinvestment with cash payouts and calculate your income goal."
+    />
+    <meta name="theme-color" content="#116b56" />
+    <title>Dividend Income Calculator | MyCoinStarter</title>
+    <link rel="canonical" href="https://mycoinstarter.com/dividend-income-calculator" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MyCoinStarter" />
+    <meta property="og:url" content="https://mycoinstarter.github.io/mycoinstarter-dividend-calculator/" />
+    <meta property="og:title" content="Dividend Income Calculator | MyCoinStarter" />
+    <meta
+      property="og:description"
+      content="Estimate monthly dividend income after tax. Compare cash payouts with reinvestment and find the capital needed for your income goal."
+    />
+    <meta
+      property="og:image"
+      content="https://mycoinstarter.github.io/mycoinstarter-dividend-calculator/assets/dividend-preview.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta
+      property="og:image:alt"
+      content="MyCoinStarter Dividend Income Calculator. Open source, works offline. A rising curve above stacks of coins and a calculator."
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dividend Income Calculator | MyCoinStarter" />
+    <meta
+      name="twitter:description"
+      content="Estimate monthly dividend income after tax. Compare cash payouts with reinvestment and find the capital needed for your income goal."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mycoinstarter.github.io/mycoinstarter-dividend-calculator/assets/dividend-preview.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="MyCoinStarter Dividend Income Calculator. Open source, works offline. A rising curve above stacks of coins and a calculator."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/dividend.css" />
+    <script defer src="js/dividend-math.js"></script>
+    <script defer src="js/dividend.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#ci-form">Skip to calculator</a>
+    <header class="topbar">
+      <div class="shell nav">
+        <a class="brand" href="./index.html" aria-label="MyCoinStarter Dividend Income Calculator">
+          <img src="assets/favicon.svg" width="38" height="38" alt="" />
+          <span>MyCoin<span>Starter</span></span>
+        </a>
+        <nav aria-label="Navigation">
+          <a href="#ci-form">Calculator</a>
+          <a href="#how-it-works">How it works</a>
+          <a class="original-site" href="https://mycoinstarter.com/">MyCoinStarter.com ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="shell seo-main">
+      <div id="ci">
+        <header class="ci-intro">
+          <p class="eyebrow">MYCOINSTARTER · INVESTMENT PLANNING</p>
+          <h1>Dividend Income Calculator</h1>
+          <p>
+            At a 4% yield, $10,000 pays $400 a year before tax. See how your income could change if you reinvest those
+            dividends or take them in cash.
+          </p>
+        </header>
+        <noscript>Enable JavaScript to calculate a projection in your browser.</noscript>
+        <div class="ci-layout">
+          <form id="ci-form" autocomplete="off" class="ci-box">
+            <div class="ci-row">
+              <h2>Your plan</h2>
+              <button type="reset">Reset</button>
+            </div>
+            <label>
+              Currency
+              <select name="currency">
+                <option>USD</option>
+                <option>EUR</option>
+                <option>GBP</option>
+                <option>RON</option>
+                <option>AED</option>
+                <option>AUD</option>
+                <option>BRL</option>
+                <option>CAD</option>
+                <option>CHF</option>
+                <option>EGP</option>
+                <option>IDR</option>
+                <option>INR</option>
+                <option>JPY</option>
+                <option>MXN</option>
+                <option>PLN</option>
+                <option>SAR</option>
+                <option>TRY</option>
+                <option>VND</option>
+              </select>
+            </label>
+            <label>
+              Initial investment
+              <input type="number" name="initial" min="0" max="1000000000000000.0" step="0.01" value="10000" required />
+            </label>
+            <label>
+              Monthly contribution
+              <input type="number" name="monthly" min="0" max="10000000000000.0" step="0.01" value="500" required />
+            </label>
+            <div class="ci-pair">
+              <label>
+                Dividend yield (%)
+                <input type="number" name="yieldRate" min="0" max="100" step="0.01" value="4" required />
+              </label>
+              <label class="ci-read">
+                Years
+                <input type="number" name="years" min="1" max="80" step="1" value="20" required />
+              </label>
+            </div>
+            <label>
+              <input name="drip" type="checkbox" checked />
+              <span>Reinvest net dividends (DRIP)</span>
+            </label>
+            <details id="ci-options">
+              <summary>Advanced settings</summary>
+              <label>
+                Annual dividend growth per share (%)
+                <input type="number" name="growth" min="-50" max="50" step="0.01" value="4" required />
+              </label>
+              <label>
+                Annual price change (%)
+                <input type="number" name="price" min="-50" max="50" step="0.01" value="4" required />
+              </label>
+              <div class="ci-pair">
+                <label>
+                  Dividend tax (%)
+                  <input type="number" name="tax" min="0" max="100" step="0.01" value="0" required />
+                </label>
+                <label>
+                  Annual inflation (%)
+                  <input type="number" name="inflation" min="-5" max="30" step="0.01" value="3" required />
+                </label>
+              </div>
+            </details>
+            <p class="ci-note" id="ci-assume"></p>
+            <p role="alert" id="ci-error" hidden>Check the inputs or try a shorter period.</p>
+            <button type="submit" id="ci-jump">View projection ↓</button>
+          </form>
+          <div>
+            <section class="ci-box" id="ci-result" aria-label="Projection">
+              <div class="ci-row">
+                <h2 id="ci-horizon">Average monthly net dividends</h2>
+                <span id="ci-unit"></span>
+              </div>
+              <strong id="ci-total" aria-live="polite"></strong>
+              <div class="ci-stats">
+                <div>
+                  Annual net dividends
+                  <b id="annual"></b>
+                </div>
+                <div>
+                  Portfolio value
+                  <b id="balance"></b>
+                </div>
+                <div>
+                  Monthly average in today’s money
+                  <b id="real"></b>
+                </div>
+              </div>
+              <h3>Annual net dividends</h3>
+              <div class="di-legend">
+                <span>
+                  With reinvestment
+                  <b id="di-with"></b>
+                </span>
+                <span class="ci-key">
+                  Without reinvestment
+                  <b id="di-without"></b>
+                </span>
+              </div>
+              <canvas id="ci-chart" role="img" aria-label="Annual net income with and without reinvestment"></canvas>
+              <label class="ci-read">
+                Year
+                <output id="selected"></output>
+                <input type="range" min="0" max="20" value="20" id="ci-year" />
+              </label>
+              <div class="ci-stats">
+                <div>
+                  Total invested
+                  <b id="paid"></b>
+                </div>
+                <div>
+                  Net yield on contributions
+                  <b id="yoc"></b>
+                </div>
+                <div>
+                  Total cash withdrawn
+                  <b id="cash"></b>
+                </div>
+              </div>
+              <p class="ci-note">
+                At each year-end we estimate annual income at the current dividend per share. Divide by 12 for a monthly
+                average. Reinvested dividends are not spending money.
+              </p>
+              <div class="ci-actions">
+                <button type="button" id="ci-link">Copy plan link</button>
+                <button type="button" id="ci-image">Save image</button>
+                <button type="button" id="ci-csv">Export CSV</button>
+              </div>
+              <p class="ci-note" id="ci-message" role="status">Plan links include the amounts and rates you enter.</p>
+            </section>
+            <section class="ci-box di-goal" id="income-goal">
+              <div class="ci-pair">
+                <label>
+                  Monthly income goal
+                  <input type="number" name="goal" min="0" max="10000000000000.0" step="0.01" value="1000" required />
+                </label>
+                <div>
+                  <h3>Capital needed today</h3>
+                  <strong id="capital" aria-live="polite"></strong>
+                  <span id="impossible" hidden>Net yield must be positive.</span>
+                </div>
+              </div>
+              <p class="ci-note">Monthly net dividends × 12 ÷ starting yield after tax. No currency conversion.</p>
+            </section>
+          </div>
+        </div>
+        <div id="ci-more">
+          <details class="ci-box">
+            <summary>Year-by-year breakdown</summary>
+            <div class="ci-scroll" tabindex="0" role="region" aria-label="Annual results">
+              <table class="seo-table">
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th>Total invested</th>
+                    <th>Portfolio value</th>
+                    <th>Annual net dividends</th>
+                    <th>Average monthly net dividends</th>
+                    <th>Total cash withdrawn</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        <section class="ci-box ci-help" id="how-it-works">
+          <h2>How dividend income works</h2>
+          <p>
+            Multiply your investment by the annual dividend yield to estimate gross income. At a 4% yield and a 15%
+            dividend tax rate, $10,000 generates $340 after tax each year, or about $28.33 per month on average.
+          </p>
+          <details>
+            <summary>How are the projections calculated?</summary>
+            <p>
+              The model starts with a share price of one currency unit. Price and dividends per share grow independently
+              at monthly rates equivalent to the annual changes you enter. Each month, existing shares earn one twelfth
+              of the current annual dividend. Tax comes out before any reinvestment. New purchases at month-end can
+              include fractional shares.
+            </p>
+            <p>
+              Each year’s income estimate uses the shares held and the annual dividend per share at year-end. Actual
+              payouts may arrive quarterly, change or stop. Cash withdrawn is the cumulative amount received and
+              excludes reinvested dividends.
+            </p>
+          </details>
+          <details>
+            <summary>What happens when I switch off reinvestment?</summary>
+            <p>
+              You keep the net dividends as cash. Only your monthly contributions buy more shares. The chart always
+              shows both choices. The selected option determines the headline, the annual table and your CSV.
+            </p>
+          </details>
+          <details>
+            <summary>How much capital do I need for $1,000 per month?</summary>
+            <p>
+              Divide $12,000 by the starting yield after tax. At 4% with no tax you need $300,000. At a 25% dividend tax
+              rate, the net yield falls to 3% and the estimate rises to $400,000.
+            </p>
+          </details>
+          <details>
+            <summary>What does “today’s money” mean?</summary>
+            <p>
+              We divide the estimated monthly income by (1 + annual inflation rate) raised to the number of years
+              elapsed. Switching currencies changes the display unit only.
+            </p>
+          </details>
+        </section>
+        <section class="ci-box ci-next">
+          <h2>Explore the full MyCoinStarter platform</h2>
+          <p>
+            MyCoinStarter is a free educational platform for crypto investors, with investment guides, financial
+            calculators, portfolio planning, exchange comparisons and daily crypto news.
+          </p>
+          <a class="seo-cta" href="https://mycoinstarter.com/">Visit MyCoinStarter ↗</a>
+          <p>
+            <a class="original-link" href="https://mycoinstarter.com/dividend-income-calculator">
+              Try the original online calculator ↗
+            </a>
+          </p>
+        </section>
+        <p class="disclaimer">
+          Illustrative projections only. Actual returns may fluctuate, including losses. Only the dividend tax you enter
+          is modeled. Fees are excluded. This tool is for education only.
+        </p>
+      </div>
+    </main>
+    <footer class="shell footer">
+      <div>
+        <strong>MyCoinStarter</strong>
+        <p>
+          A standalone tool from
+          <a href="https://mycoinstarter.com/">mycoinstarter.com</a>
+          .
+        </p>
+        <p>Runs locally. No accounts, analytics or wallet connections.</p>
+      </div>
+      <div class="social-group">
+        <span>Follow us</span>
+        <div class="social-links">
+          <a
+            href="https://x.com/MyCoinStarter"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="MyCoinStarter on X (opens in a new tab)"
+            title="X"
+          >
+            <img src="assets/social/x.svg" width="20" height="20" alt="" />
+          </a>
+          <a
+            href="https://www.youtube.com/@MyCoinStarter"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="MyCoinStarter on YouTube (opens in a new tab)"
+            title="YouTube"
+          >
+            <img src="assets/social/youtube.svg" width="20" height="20" alt="" />
+          </a>
+          <a
+            href="https://www.tiktok.com/@my.coin.starter"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="MyCoinStarter on TikTok (opens in a new tab)"
+            title="TikTok"
+          >
+            <img src="assets/social/tiktok.svg" width="20" height="20" alt="" />
+          </a>
+          <a
+            href="https://substack.com/@mycoinstarter"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="MyCoinStarter on Substack (opens in a new tab)"
+            title="Substack"
+          >
+            <img src="assets/social/substack.svg" width="20" height="20" alt="" />
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
